@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kc_app/components/reusable_future_builder.dart';
 import 'package:kc_app/models/food_category.dart';
+import 'package:kc_app/pages/food_categories/food_categories_form.dart';
 import 'package:kc_app/repositories/food_category_repository.dart';
 
 class FoodCategoriesPage extends StatefulWidget {
@@ -26,10 +27,12 @@ class _FoodCategoriesState extends State<FoodCategoriesPage> {
   }
 
   void _onAdd() async {
-    final result = await _foodCategoryRepository.insert(
-      FoodCategory(name: 'Sample', description: 'Sample description'),
-    );
-    if (result) setState(_loadCategories);
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const FoodCategoryForm()),
+    ).then((value) {
+      if (value) setState(_loadCategories);
+    });
   }
 
   void _onDelete(int id) async {

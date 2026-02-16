@@ -3,15 +3,15 @@ import 'package:kc_app/services/database_service.dart';
 import 'package:sqflite/sqflite.dart';
 
 abstract class BaseRepository<T extends BaseModel> {
-  final DatabaseService _dbService = DatabaseService();
-  Future<Database> get _db async => await _dbService.database;
+  final DatabaseService dbService = DatabaseService();
+  Future<Database> get db async => await dbService.database;
 
   String get tableName;
 
   T fromMap(Map<String, dynamic> map);
 
   Future<bool> insert(T model) async {
-    final result = await (await _db).insert(
+    final result = await (await db).insert(
       tableName,
       model.toMap(),
       conflictAlgorithm: ConflictAlgorithm.replace,
@@ -20,7 +20,7 @@ abstract class BaseRepository<T extends BaseModel> {
   }
 
   Future<T?> getById(int id) async {
-    final results = await (await _db).query(
+    final results = await (await db).query(
       tableName,
       where: 'id = ?',
       whereArgs: [id],
@@ -29,12 +29,12 @@ abstract class BaseRepository<T extends BaseModel> {
   }
 
   Future<List<T>> getAll() async {
-    final results = await (await _db).query(tableName);
+    final results = await (await db).query(tableName);
     return results.map(fromMap).toList();
   }
 
   Future<bool> update(T model) async {
-    final results = await (await _db).update(
+    final results = await (await db).update(
       tableName,
       model.toMap(),
       where: 'id = ?',
@@ -44,7 +44,7 @@ abstract class BaseRepository<T extends BaseModel> {
   }
 
   Future<bool> delete(int id) async {
-    final results = await (await _db).delete(
+    final results = await (await db).delete(
       tableName,
       where: 'id = ?',
       whereArgs: [id],

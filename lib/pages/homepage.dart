@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kc_app/pages/customer/customer_page.dart';
+import 'package:kc_app/pages/customer/index.dart';
 import 'package:kc_app/pages/dashboard.dart';
+import 'package:kc_app/pages/food/index.dart';
 import 'package:kc_app/pages/food_categories/index.dart';
 
 class Homepage extends StatefulWidget {
@@ -39,6 +40,11 @@ class _HomepageState extends State<Homepage> {
           leading: const Icon(Icons.food_bank),
           title: const Text('Food Categories'),
           onTap: () => _navigateTo(const FoodCategoriesPage()),
+        ),
+        ListTile(
+          leading: const Icon(Icons.food_bank_sharp),
+          title: const Text('Foods'),
+          onTap: () => _navigateTo(const FoodPage()),
         ),
       ],
     ),
